@@ -2,7 +2,7 @@ description: Starts a GoTTY server instance on port 8090, providing web-based te
 tags: gotty, service, web-terminal
 steps:
   - name: Start GoTTY Service
-    command: gotty -p 8090 -w --credential blackdagger:blackdagger /bin/bash
+    command: gotty -p 8090 -w --credential blackcart:blackcart /bin/bash
 handlerOn:
   success:
     command: echo "GoTTY server has been started"
