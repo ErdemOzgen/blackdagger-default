@@ -1,0 +1,19 @@
+name: response-times
+steps:
+  - name: count
+    executor: jq
+    command: '.items | length'
+    script: |
+      {"items":[84,98,105,73,112,91]}
+  - name: minimum
+    depends: [count]
+    executor: jq
+    command: '.items | min'
+    script: |
+      {"items":[84,98,105,73,112,91]}
+  - name: maximum
+    depends: [minimum]
+    executor: jq
+    command: '.items | max'
+    script: |
+      {"items":[84,98,105,73,112,91]}

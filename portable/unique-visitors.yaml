@@ -1,0 +1,13 @@
+name: unique-visitors
+steps:
+  - name: count
+    executor: jq
+    command: '.items | length'
+    script: |
+      {"items":[4,5,7,5,6,7,9]}
+  - name: distinct
+    depends: [count]
+    executor: jq
+    command: '.items | unique | length'
+    script: |
+      {"items":[4,5,7,5,6,7,9]}

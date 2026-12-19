@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "templates": [
+    {
+      "id": "daily-volume",
+      "title": "Daily volume",
+      "description": "Count batches and total their processed records.",
+      "sha256": "f065c37ceca6fa6f550c0e790bf40ceb231ef8d3a461856b88cf94a2d18af60c"
+    },
+    {
+      "id": "response-times",
+      "title": "Response times",
+      "description": "Inspect the fastest and slowest samples in milliseconds.",
+      "sha256": "b86b338b8356c91d0d1ce9ff37fdd929ab701492d204ccf055ba4247c330e0eb"
+    },
+    {
+      "id": "unique-visitors",
+      "title": "Unique visits",
+      "description": "Compare the number of visits with distinct sample IDs.",
+      "sha256": "e2a8461147a7cf05801b5c0961bcce74e603479b110a1e2d07cf07ac14400cb7"
+    },
+    {
+      "id": "config-validation",
+      "title": "Config validation",
+      "description": "Validate JSON fields, normalize configuration and write a local summary artifact.",
+      "sha256": "6583faa896e3ba60f66b030f574036a77c13499b71b61f04e62ceee6d24e857d",
+      "mode": "actions"
+    },
+    {
+      "id": "change-approval",
+      "title": "Change approval",
+      "description": "Prepare multi-branch checks, wait for human sign-off and record an approval artifact.",
+      "sha256": "220bd2e6fc1937727fe39ebcefd095f27e0498d2a63124c7e749ab929ca9f86b",
+      "mode": "actions"
+    }
+  ]
+}
