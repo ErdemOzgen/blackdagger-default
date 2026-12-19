@@ -1,0 +1,23 @@
+name: config-validation
+steps:
+  - name: pick_env
+    action: data.pick
+    with:
+      key: environment
+      json: '{"environment":"staging","replicas":3,"tls":true}'
+  - name: normalize_config
+    action: data.convert
+    with:
+      json: '{"environment":"staging","replicas":3,"tls":true}'
+  - name: render_summary
+    depends: [pick_env, normalize_config]
+    action: template.render
+    with:
+      text: 'Validated {{ .input.environment }} config (replicas={{ .input.replicas }}, tls={{ .input.tls }})'
+      json: '{"environment":"staging","replicas":3,"tls":true}'
+  - name: save_report
+    depends: [render_summary]
+    action: artifact.write
+    with:
+      key: config_report
+      value: 'staging config validated'

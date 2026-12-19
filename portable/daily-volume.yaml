@@ -1,0 +1,13 @@
+name: daily-volume
+steps:
+  - name: count
+    executor: jq
+    command: '.items | length'
+    script: |
+      {"items":[18,28,12,16,24,32,28]}
+  - name: total
+    depends: [count]
+    executor: jq
+    command: '.items | add'
+    script: |
+      {"items":[18,28,12,16,24,32,28]}

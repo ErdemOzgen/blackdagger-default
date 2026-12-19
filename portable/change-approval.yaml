@@ -1,0 +1,31 @@
+name: change-approval
+actions:
+  audit.note:
+    input_schema:
+      type: object
+      additionalProperties: false
+      required: [stage]
+      properties:
+        stage: {type: string}
+    template:
+      action: log.write
+      with: {message: 'Change stage {{ .input.stage }} verified'}
+steps:
+  - name: count_targets
+    action: jq.filter
+    with: {expression: '.items | length', json: '{"items":[1,2,3,4]}'}
+  - name: record_plan
+    action: state.set
+    with: {key: release_plan, value: '4-services-staged'}
+  - name: preflight_log
+    depends: [count_targets, record_plan]
+    action: audit.note
+    with: {stage: preflight}
+  - name: operator_approval
+    depends: [preflight_log]
+    action: human.task
+    with: {message: 'Approve staged change plan for publication'}
+  - name: publish_approval
+    depends: [operator_approval]
+    action: artifact.write
+    with: {key: change_ticket, value: 'approved'}
