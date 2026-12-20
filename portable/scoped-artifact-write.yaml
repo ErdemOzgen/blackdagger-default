@@ -1,0 +1,20 @@
+name: scoped-artifact-write
+steps:
+  - name: write_note
+    action: artifact.write
+    with:
+      key: hello_note
+      value: "hello from blackdagger v3"
+  - name: list_notes
+    depends: [write_note]
+    action: artifact.list
+  - name: read_note
+    depends: [list_notes]
+    action: artifact.read
+    with:
+      key: hello_note
+  - name: finish_note
+    depends: [read_note]
+    action: outputs.write
+    with:
+      value: "artifact-hello-verified"

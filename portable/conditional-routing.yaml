@@ -1,0 +1,30 @@
+name: conditional-routing
+steps:
+  - name: pick_route
+    action: data.pick
+    with:
+      key: branch
+      json: '{"branch":"primary","targets":[1,2,3]}'
+  - name: count_targets
+    depends: [pick_route]
+    action: jq.filter
+    with:
+      expression: ".items | length"
+      json: '{"items":[1,2,3]}'
+  - name: record_branch
+    depends: [count_targets]
+    action: state.set
+    with:
+      key: active_branch
+      value: "primary"
+  - name: render_decision
+    depends: [record_branch]
+    action: template.render
+    with:
+      text: "Selected {{ .input.branch }} route for {{ .input.count }} targets"
+      json: '{"branch":"primary","count":3}'
+  - name: emit_route
+    depends: [render_decision]
+    action: outputs.write
+    with:
+      value: "route-primary-ready"

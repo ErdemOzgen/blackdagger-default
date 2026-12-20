@@ -1,0 +1,31 @@
+name: multi-stage-pipeline
+actions:
+  stage.log:
+    input_schema:
+      type: object
+      additionalProperties: false
+      required: [phase]
+      properties:
+        phase: {type: string}
+    template:
+      action: log.write
+      with: {message: "Pipeline phase {{ .input.phase }} completed"}
+steps:
+  - name: prepare_workspace
+    action: state.set
+    with: {key: pipeline_phase, value: "prepared"}
+  - name: log_prepare
+    depends: [prepare_workspace]
+    action: stage.log
+    with: {phase: "prepare"}
+  - name: checkpoint
+    depends: [log_prepare]
+    action: noop
+  - name: approve_release
+    depends: [checkpoint]
+    action: human.task
+    with: {message: "Approve multi-stage pipeline completion"}
+  - name: archive_summary
+    depends: [approve_release]
+    action: artifact.write
+    with: {key: pipeline_report, value: "multi-stage-complete"}

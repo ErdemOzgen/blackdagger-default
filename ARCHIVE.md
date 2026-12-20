@@ -1,10 +1,10 @@
 # Default historical inventory
 
-The following 14 files are retained unchanged for source history. Each file was inspected statically with both the Classic parser (`internal/dag.LoadWithoutEval`, no expansion or execution) and the Portable validator (`management validate`). No legacy workflow was executed or activated. For offline workflows, choose one of the [maintained portable examples](README.md).
+The following 14 legacy Classic files are archived unchanged under `legacy-archive/` for source history. Each file was inspected statically with both the Classic parser (`internal/dag.LoadWithoutEval`, no expansion or execution) and the Portable validator (`blackdagger validate`). No legacy workflow was executed or activated. For v3-compatible offline workflows (including Portable v3 equivalents of benign default workflow patterns), choose one of the [maintained portable examples](README.md).
 
-Summary: **14 of 14** parse cleanly in Classic; **0 of 14** validate in Portable (13 `YAML:document` due to Classic-only fields, 1 `FIELD:name`). None are ported 1:1.
+Summary: **14 of 14** parse cleanly in Classic; **0 of 14** validate in Portable (13 `YAML:document` due to Classic-only fields, 1 `FIELD:name`). Benign patterns now ship as native Portable v3 templates under `portable/`.
 
-| Top-level file | SHA-256 | Steps | Classic static | Portable static | Compatibility & security decision |
+| Archived file (`legacy-archive/`) | SHA-256 | Steps | Classic static | Portable static | Compatibility & security decision |
 | --- | --- | ---: | --- | --- | --- |
 | `default-blackdagger-version.yaml` | `2cfb6b614971ac9fbd02f8e5e05760fe2bf6cf7ecd13700de7467998e310c9ad` | 1 | Valid (`command`) | Rejected (`YAML:document`) | Excluded · Classic shell utility; replaced by `management version` and Terminal `system` |
 | `default-conditions.yaml` | `8893a2949ae1f28def0f0d6aa996de1c3a76ba1e3738d2fb0e3343c0dfaf8f06` | 4 | Valid (`command`, `params`) | Rejected (`YAML:document`) | Excluded · Classic shell + preconditions; not in Portable 16-action catalog |

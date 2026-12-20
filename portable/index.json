@@ -32,6 +32,41 @@
       "description": "Prepare multi-branch checks, wait for human sign-off and record an approval artifact.",
       "sha256": "220bd2e6fc1937727fe39ebcefd095f27e0498d2a63124c7e749ab929ca9f86b",
       "mode": "actions"
+    },
+    {
+      "id": "conditional-routing",
+      "title": "Conditional routing",
+      "description": "Pick a route flag, evaluate branch inputs, store state and render the selected path offline.",
+      "mode": "actions",
+      "sha256": "de597a38b8b1eb32fcc58e2cb25bf540c6bd503771ebc20d4c5f8085ea4c301d"
+    },
+    {
+      "id": "step-state-handoff",
+      "title": "Step state handoff",
+      "description": "Pass structured values between workflow steps using scoped workspace state and clean up afterwards.",
+      "mode": "actions",
+      "sha256": "d105b03c089b554de480ceaca5a374001c6d7e3e979458010cff5551d10cdcf8"
+    },
+    {
+      "id": "scoped-artifact-write",
+      "title": "Scoped artifact write",
+      "description": "Write a local workflow artifact safely inside the workspace, list artifacts and verify round-trip readback.",
+      "mode": "actions",
+      "sha256": "b338bd688210db4ddbd5cff80eb09cd4f73b0cf71a2ba85a1eb2392396456323"
+    },
+    {
+      "id": "json-pipeline-transform",
+      "title": "JSON pipeline transform",
+      "description": "Aggregate numeric items, pick fields, normalize JSON payloads and render a structured summary.",
+      "mode": "actions",
+      "sha256": "74991f7546868520f977ed3ac783ddb252c7165bd3a7637c8a82555d238a1a7e"
+    },
+    {
+      "id": "multi-stage-pipeline",
+      "title": "Multi-stage pipeline",
+      "description": "Demonstrate fan-out, fan-in checkpoints, a custom typed wrapper action, human approval and artifact archiving.",
+      "mode": "actions",
+      "sha256": "57a79b9f82840a1b383140f5e220cabdca52cd9e07e3623a50d0738b4d89d5ef"
     }
   ]
 }

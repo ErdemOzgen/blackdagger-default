@@ -1,0 +1,28 @@
+name: step-state-handoff
+steps:
+  - name: produce_value
+    action: state.set
+    with:
+      key: greeting_token
+      value: "hello"
+  - name: read_value
+    depends: [produce_value]
+    action: state.get
+    with:
+      key: greeting_token
+  - name: format_message
+    depends: [read_value]
+    action: template.render
+    with:
+      text: "{{ .input.greeting }} {{ .input.target }}"
+      json: '{"greeting":"hello","target":"world"}'
+  - name: log_handoff
+    depends: [format_message]
+    action: log.write
+    with:
+      message: "Step handoff completed: hello world"
+  - name: cleanup_state
+    depends: [log_handoff]
+    action: state.delete
+    with:
+      key: greeting_token

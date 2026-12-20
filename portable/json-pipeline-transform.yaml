@@ -1,0 +1,23 @@
+name: json-pipeline-transform
+steps:
+  - name: sum_metrics
+    action: jq.filter
+    with:
+      expression: ".items | add"
+      json: '{"items":[12,18,25,15]}'
+  - name: pick_service
+    action: data.pick
+    with:
+      key: service
+      json: '{"service":"edge-gateway","total":70,"healthy":true}'
+  - name: normalize_payload
+    depends: [sum_metrics, pick_service]
+    action: data.convert
+    with:
+      json: '{"service":"edge-gateway","total":70,"healthy":true}'
+  - name: render_brief
+    depends: [normalize_payload]
+    action: template.render
+    with:
+      text: "Service {{ .input.service }} processed {{ .input.total }} units (healthy={{ .input.healthy }})"
+      json: '{"service":"edge-gateway","total":70,"healthy":true}'
